@@ -25,6 +25,19 @@ fi
 export NDK_HOME ANDROID_NDK_HOME="$NDK_HOME" ANDROID_NDK_ROOT="$NDK_HOME"
 echo "SDK: $ANDROID_HOME"; echo "NDK: $NDK_HOME"
 
+# OpenSSL (built from source) looks for <triple>-ranlib, <triple>-ar ... on PATH. A current NDK only
+# ships the llvm-* tools, so put its bin folder on PATH and add links with the old names.
+case "$(uname -s)" in Darwin) HOST_TAG=darwin-x86_64 ;; *) HOST_TAG=linux-x86_64 ;; esac
+NDK_BIN="$NDK_HOME/toolchains/llvm/prebuilt/$HOST_TAG/bin"
+if [ ! -d "$NDK_BIN" ]; then echo "NDK toolchain not found at $NDK_BIN" >&2; exit 1; fi
+SHIMS="$PWD/.ndk-shims"; mkdir -p "$SHIMS"
+for triple in aarch64-linux-android arm-linux-androideabi i686-linux-android x86_64-linux-android; do
+  for tool in ar ranlib strip nm objdump readelf; do
+    ln -sf "$NDK_BIN/llvm-$tool" "$SHIMS/$triple-$tool"
+  done
+done
+export PATH="$SHIMS:$NDK_BIN:$PATH"
+
 for tool in cargo rustup python3 perl make java; do
   command -v "$tool" >/dev/null || { echo "Missing tool: $tool" >&2; exit 1; }
 done
