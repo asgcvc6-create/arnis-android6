@@ -1,0 +1,1787 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #0f0f0f;
+  background-color: #f6f6f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  
+  /* CSS Variables for consistent theming */
+  --primary-accent: #fecc44;
+  --primary-accent-dark: #e6b73d;
+  --primary-accent-light: #fff2cc;
+
+  /* Neutral greys of the settings page and the dialogs, in the same family
+     as the main window (#333 body). Yellow means "selected" or "on". */
+  --ui-bg: #333333;
+  --ui-sidebar: #2a2a2a;
+  --ui-card: #3a3a3a;
+  --ui-card-border: #444444;
+  --ui-tile: #424242;
+  --ui-tile-hover: #484848;
+  --ui-tile-border: #4d4d4d;
+  --ui-field: #2c2c2c;
+  --ui-field-border: #5a5a5a;
+  --ui-text: #f2f2f2;
+  --ui-muted: #b8b8b8;
+  --ui-faint: #8f8f8f;
+  --ui-accent: var(--primary-accent);
+  --ui-accent-soft: rgba(254, 204, 68, 0.12);
+  --ui-link: #ffd970;
+  --ui-on-accent: #1c1c1c;
+  --ui-danger: #cf6679;
+}
+
+/* One stroke icon from the sprite in index.html, sized by its context */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+p {
+  color: #ececec;
+}
+
+.container {
+  margin: 0;
+  padding-top: 1vh;
+  padding-bottom: 0.5vh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.logo {
+  height: 5em;
+  padding-top: 0.3em;
+  padding-bottom: 0.3em;
+  transition: 0.75s;
+  max-width: 950px;
+  max-height: 600px;
+}
+
+.logo.arnis:hover {
+  filter: drop-shadow(0 0 0.8em rgba(179, 179, 179, 0.5));
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-accent);
+  text-decoration: inherit;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-accent-dark);
+}
+
+.flex-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 5px;
+  min-height: 420px;
+  flex: 1;
+}
+
+.section {
+  background: #575757;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-box,
+.controls-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-box {
+  width: 63%;
+  min-height: 420px;
+  padding: 0;
+  overflow: hidden;
+  background: #575757;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.controls-box {
+  width: 32%;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.controls-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.controls-box .progress-section {
+  margin-top: 0;
+}
+
+.controls-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.format-toggle-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* One World: which persistent world the next area joins, under the format toggle. */
+.one-world-status {
+  font-size: 0.78em;
+  color: #c9c9c9;
+  text-align: center;
+  margin-top: 6px;
+  line-height: 1.3em;
+  overflow-wrap: anywhere;
+}
+.one-world-status.is-warn {
+  color: #fecc44;
+}
+.one-world-status.is-error {
+  color: #fa7878;
+}
+
+.bbox-selection-text {
+  font-size: 0.9em;
+  color: #ffffff;
+  display: block;
+  font-weight: bold;
+  min-height: 2.5em;
+  line-height: 1.25em;
+  margin-top: 8px;
+}
+
+/* The size estimate after the selection line, quieter than the line itself */
+.bbox-size-estimate {
+  color: var(--ui-muted);
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.secret-parrot {
+  height: 100px;
+  width: auto;
+  display: none;
+}
+
+.progress-info-text {
+  font-size: 0.9em;
+  color: #ececec;
+  display: block;
+  font-weight: bold;
+  min-height: 1.5em;
+  line-height: 1.25em;
+  margin-bottom: 5px;
+}
+
+.progress-info-text.is-notice {
+  color: #fecc44 !important; /* the listener sets an inline colour */
+}
+
+/* Live open to LAN: where friends join, under the status line. */
+.live-lan-info {
+  margin: -1px 0 7px;
+  font-size: 0.85em;
+  line-height: 1.7em;
+  text-align: center;
+  color: #c9c9c9;
+}
+.live-lan-info > .icon {
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 6px;
+  vertical-align: -3px;
+}
+.live-lan-info.is-warn {
+  color: #fecc44;
+}
+.live-lan-info .live-lan-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--ui-field-border);
+  border-radius: 6px;
+  background: var(--ui-field);
+  box-shadow: none;
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5em;
+  cursor: pointer;
+  user-select: text;
+}
+.live-lan-info .live-lan-address .icon {
+  width: 12px;
+  height: 12px;
+  color: var(--ui-faint);
+}
+.live-lan-info .live-lan-address:hover,
+.live-lan-info .live-lan-address:focus-visible {
+  border-color: var(--ui-accent);
+}
+.live-lan-info .live-lan-address:hover .icon,
+.live-lan-info .live-lan-address:focus-visible .icon,
+.live-lan-info .live-lan-address.is-copied,
+.live-lan-info .live-lan-address.is-copied .icon {
+  color: var(--ui-accent);
+}
+
+.progress-eta-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  color: #ffffff;
+  font-size: 0.85em;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* The text is written twice (main.js); one copy is enough. */
+.progress-eta-overlay .eta-on {
+  display: none;
+}
+
+.progress-eta-overlay.visible {
+  opacity: 1;
+}
+
+/* Bottom strip of the start button. Deliberately paints no background of its
+   own: .start-button-wrap owns the button's fill for both colour schemes, and
+   this row is transparent on top of it, so the row and #start-button read as
+   one button. The horizontal padding mirrors .start-button's, and the 3px/11px
+   vertical split reproduces the label spacing from back when the row was still
+   nested inside the button (3px below the button text, 11px to its bottom
+   edge). */
+.world-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  /* No `width: 100%`: the row is a stretch item of the flex-column wrapper, so
+     it already spans it. Setting it explicitly would add the padding on top
+     (content-box is the default here) and push the row out past the settings
+     button. */
+  min-width: 0;
+  padding: 3px 20px 11px;
+  cursor: pointer;
+}
+
+.world-name-label {
+  font-size: 0.8em;
+  color: #fecc44;
+  line-height: 1;
+  min-height: 1em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* The world's name can be clicked to rename it */
+.world-name-label[data-renamable] {
+  cursor: text;
+}
+
+.world-name-label[data-renamable]:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+/* A custom name waiting for the next Start, not a world that exists yet */
+.world-name-label[data-pending] {
+  font-style: italic;
+}
+
+/* Inline editor for the custom world name, swapped in for .world-name-label
+   while editing. Sits inside .world-name-row (a sibling of #start-button,
+   not nested inside it), so it must not inherit the row's pointer cursor or
+   centered button text styling. */
+.world-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 200px;
+  font-size: 0.8em;
+  font-family: inherit;
+  line-height: 1.3;
+  color: #fecc44;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #fecc44;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin: 0;
+  box-shadow: none;
+  outline: none;
+  cursor: text;
+  text-align: left;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* At the character cap the field's own maxlength silently refuses anything
+   further, which on its own just feels like the keyboard stopped working.
+   Flipping the editor's gold accent to the red used for errors elsewhere is
+   the signal that the name is being held back rather than dropped. */
+.world-name-input[data-at-limit] {
+  color: #fa7878;
+  border-color: #fa7878;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-name-input {
+    transition: none;
+  }
+}
+
+.map-container {
+  border: none;
+  border-radius: 8px;
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.section h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #d6d6d6;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  color: #0f0f0f;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
+  width: auto;
+}
+
+button:hover {
+  border-color: #656565;
+}
+
+#selected-directory {
+  font-size: 1em;
+  margin-top: 6px;
+}
+
+.progress-section {
+  margin-top: auto;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+#progress-detail {
+  min-width: 40px;
+  text-align: right;
+  font-size: 0.9em;
+  color: #fff;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: #4caf50;
+  transition: width 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle modern sheen: evenly-spaced soft diagonal highlights drifting across.
+   Period is 16px along the 45deg axis; the keyframe shifts by 16/cos45 so the
+   loop is seamless. Animates background-position only (width stays JS-driven). */
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0,
+    transparent 6px,
+    rgba(255, 255, 255, 0.12) 8px,
+    rgba(255, 255, 255, 0.12) 11px,
+    transparent 13px,
+    transparent 16px
+  );
+  will-change: background-position;
+  animation: progress-sheen 2s linear infinite;
+}
+
+@keyframes progress-sheen {
+  from { background-position: 0 0; }
+  to { background-position: 22.627px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar::after { animation: none; will-change: auto; }
+}
+
+.footer {
+  margin-top: 8px;
+  padding-bottom: 6px;
+  text-align: center;
+  font-size: 0.9em;
+  flex-shrink: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Until main.js has put the year and version in, rather than "{year}" and "{version}". */
+.footer:not(.is-filled) {
+  opacity: 0;
+}
+
+.footer-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: #b3b3b3;
+}
+
+/* Arnis is dark in either system theme: the light defaults left white text on a white page. */
+@media all {
+  :root {
+    color: #f6f6f6;
+    background-color: #333333;
+  }
+
+  p {
+    color: #ececec;
+  }
+
+  input,
+  button {
+    color: #ffffff;
+    background-color: #0f0f0f98;
+    border-style: inherit;
+  }
+  button:active {
+    background-color: #0f0f0f69;
+  }
+}
+
+.controls-box button {
+  width: 100%;
+}
+
+/* Connected Button Block */
+.button-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+
+.format-toggle-btn {
+  flex: 1;
+  padding: 12px 8px;
+  font-size: 0.9em;
+  font-weight: 500;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-clip: padding-box;
+}
+
+.format-toggle-btn:first-child {
+  border-radius: 0 0 0 8px;
+}
+
+.format-toggle-btn.format-toggle-btn--rightmost {
+  border-radius: 0 0 8px 0;
+}
+
+/* Every button after the first keeps a divider, so two unpicked formats never merge. */
+.format-toggle-btn:not(:first-child) {
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.format-toggle-btn:not(.format-active) {
+  background-color: #3A3A3A;
+  color: #ffffff;
+}
+
+.format-toggle-btn:not(.format-active):hover {
+  background-color: #4A4A4A;
+  color: #ffffff;
+}
+
+.format-toggle-btn.format-active {
+  background-color: var(--primary-accent);
+  color: #0f0f0f;
+  font-weight: 600;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.format-toggle-btn.format-active:hover {
+  background-color: var(--primary-accent-dark);
+}
+
+/* Switch: a real checkbox, so `checked`, change events and the settings
+   store work exactly as they would on a plain one. Used on the settings page
+   and in the dialogs. */
+input.switch {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: #5e5e5e;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+input.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d6d6d6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+input.switch:checked {
+  background: var(--ui-accent);
+}
+
+input.switch:checked::before {
+  transform: translateX(18px);
+  background: #ffffff;
+}
+
+input.switch:disabled {
+  cursor: default;
+}
+
+input.switch:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input.switch,
+  input.switch::before {
+    transition: none;
+  }
+}
+
+/* Backdrop behind every dialog; the dialogs themselves are in dialogs.css. */
+.modal {
+  position: fixed;
+  z-index: 20001;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.close-button {
+  color: #e9e9e9;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-button:hover {
+  color: #ffffff;
+}
+
+/* Shared accent for all checkboxes and sliders so new toggles need no per-id CSS. */
+input[type="checkbox"],
+input[type="range"] {
+  accent-color: #fecc44;
+}
+
+/* Arnis-styled tooltip box.
+   The tooltip element is a single `<div class="global-tooltip">`
+   appended to `<body>` by `initTooltips()` in main.js, NOT a
+   `::after` on each icon. That lets it escape the
+   `.settings-scrollable` container's overflow clip, so tooltips on
+   icons near the panel's top or right edge extend past the panel
+   rather than being cut off. JS positions the box via
+   `getBoundingClientRect` on hover and flips it above/below the
+   icon based on available viewport space. */
+.global-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: 240px;
+  padding: 6px 14px;
+  background-color: #2a2a2a;
+  color: #fecc44;
+  border: 1px solid #fecc44;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  /* Must exceed `.modal`'s z-index (20001). The tooltip element is a
+     body-level sibling of the settings modal, so without this the
+     modal overlay paints on top and the tooltip stays invisible even
+     though it's correctly positioned. */
+  z-index: 30000;
+  pointer-events: none;
+}
+
+.global-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Arrow. Positioned via JS (`left` per icon center), flipped to the
+   opposite edge when the tooltip opens below the icon. */
+.global-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  /* Default: arrow on the bottom edge, pointing down toward an icon
+     that sits below the tooltip. */
+  bottom: -12px;
+  border-top-color: #fecc44;
+  transform: translateX(-50%);
+}
+
+.global-tooltip.flipped .global-tooltip-arrow {
+  /* When flipped below the icon, arrow points up at the icon from the
+     top edge of the tooltip. */
+  bottom: auto;
+  top: -12px;
+  border-top-color: transparent;
+  border-bottom-color: #fecc44;
+}
+
+.global-tooltip-body {
+  position: relative;
+}
+
+.button-block-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+}
+
+/* #start-button and .world-name-row are two elements (the world-name editor
+   can't be nested inside a <button>) that have to look like one. The wrapper
+   paints the fill, corner and hover for both of them; giving each its own
+   background instead would mean re-deriving the generic `button` colours per
+   colour scheme in two places and risking a visible seam between them. */
+.start-button-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 8px 0 0 0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+@media all {
+  .start-button-wrap {
+    background-color: #0f0f0f98;
+  }
+}
+
+.start-button-wrap:hover {
+  background-color: #4caf50;
+}
+
+/* The :active variant is not cosmetic: dark mode's `button:active` rule is
+   more specific than a bare `.start-button`, so without it the button would
+   flash its own fill over the wrapper's while held down. */
+.start-button,
+.start-button:active {
+  background-color: transparent;
+}
+
+.start-button {
+  padding: 14px 20px 0;
+  border: none;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 0;
+  box-shadow: none;
+}
+
+.settings-button {
+  width: 44px !important;
+  min-width: 44px;
+  height: auto;
+  align-self: stretch;
+  border-radius: 0 8px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+  margin-top: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.settings-button svg {
+  stroke: white;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+}
+
+/* The gear's tile: settings above, the card's menu under it as a slim strip (main.js initCardMenu). */
+.card-side {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 44px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0 8px 0 0;
+}
+
+.card-side .settings-button {
+  flex: 1 1 auto;
+  border-left: none;
+  border-radius: 0 8px 0 0;
+}
+
+.controls-box .card-menu-button {
+  flex: 0 0 18px;
+  width: 44px;
+  height: 18px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.controls-box .card-menu-button:hover,
+.controls-box .card-menu-button[aria-expanded="true"] {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-menu-button svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.card-menu-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.card-menu-button:focus-visible {
+  outline: 2px solid #fecc44;
+  outline-offset: -2px;
+}
+
+.card-menu {
+  position: fixed;
+  z-index: 20000;
+  box-sizing: border-box;
+  width: 280px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #2e2e2e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  animation: card-menu-in 0.14s ease-out;
+}
+
+.card-menu[hidden] {
+  display: none;
+}
+
+@keyframes card-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-menu .card-menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: #f2f2f2;
+  font: inherit;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.card-menu .card-menu-item[hidden] {
+  display: none;
+}
+
+.card-menu .card-menu-item:hover:not(:disabled),
+.card-menu .card-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  outline: none;
+}
+
+.card-menu .card-menu-item:disabled {
+  cursor: default;
+}
+
+.card-menu .card-menu-item:disabled .card-menu-label,
+.card-menu .card-menu-item:disabled .card-menu-icon {
+  opacity: 0.45;
+}
+
+.card-menu-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 18px;
+  height: 20px;
+}
+
+.card-menu-icon .icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #d8d8d8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-menu-icon .live-dot {
+  margin: 0;
+}
+
+.card-menu-item.is-live .live-dot {
+  background: #9a9a9a;
+  box-shadow: none;
+}
+
+.card-menu-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-menu-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.card-menu-desc {
+  overflow: hidden;
+  color: #a8a8a8;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-menu {
+    animation: none;
+  }
+}
+
+/* Logo Animation */
+#arnis-logo {
+  width: 30%;
+  height: auto;
+  opacity: 0;
+  transform: scale(0) rotate(-10deg);
+  animation: zoomInLogo 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Keyframe Animation */
+@keyframes zoomInLogo {
+  0% {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05) rotate(2deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Live mode: the main button stops a running session. */
+.start-button-wrap.is-live:hover {
+  background-color: #d32f2f;
+}
+
+/* While the server saves and stops, the button waits, as it does during a generation. */
+.start-button-wrap.is-stopping,
+.start-button-wrap.is-stopping .start-button {
+  cursor: default;
+}
+
+.start-button-wrap.is-stopping:hover {
+  background-color: #ffffff;
+}
+
+@media all {
+  .start-button-wrap.is-stopping:hover {
+    background-color: #0f0f0f98;
+  }
+}
+
+/* The plan of a job in pieces, before it runs (Meld features) */
+.job-plan {
+  margin: 4px 0 11px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.job-plan[hidden],
+.plan-expand[hidden] {
+  display: none;
+}
+
+/* What the map shows, in the map's own colours (bbox.js PIECE_COLORS, the selection's yellow) */
+.job-plan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+  margin-top: 2px;
+  color: var(--ui-muted);
+  font-size: 11px;
+}
+
+/* The plan: time, size and the one "?" on a single small row, then the disk line, then the legend */
+.plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 8px;
+}
+
+.job-plan .plan-help {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  cursor: help;
+  box-shadow: none;
+}
+
+.plan-help.is-warn {
+  color: #fecc44;
+}
+
+.plan-help.is-error {
+  color: #fa7878;
+}
+
+.plan-tip {
+  display: none;
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ui-card-border);
+  border-radius: 6px;
+  background: var(--ui-card);
+  color: var(--ui-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.plan-tip .legend-card {
+  margin-top: 6px;
+  padding: 6px 0 0;
+  border: 0;
+  border-top: 1px solid var(--ui-card-border);
+  border-radius: 0;
+}
+
+.plan-help:hover ~ .plan-tip,
+.plan-help:focus-visible ~ .plan-tip,
+.plan-help.is-open ~ .plan-tip,
+.plan-tip:hover {
+  display: block;
+}
+
+.plan-disk {
+  margin-top: 2px;
+  text-align: center;
+  color: #6fcf8f;
+}
+
+.plan-disk.is-low {
+  color: #fa7878;
+}
+
+.plan-disk[hidden] {
+  display: none;
+}
+
+/* How stretched a One World is here: amber past 5%, red past 10% */
+.plan-stretch {
+  color: var(--ui-muted);
+}
+.plan-stretch.is-warn {
+  color: #fecc44;
+}
+.plan-stretch.is-error {
+  color: #fa7878;
+}
+
+.plan-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.plan-stat::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  opacity: 0.7;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.plan-stat-disk {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 13 7 5h10l2 8'/%3E%3Crect x='3' y='13' width='18' height='7' rx='2'/%3E%3Cpath d='M16 16.5h1'/%3E%3C/svg%3E");
+}
+
+.plan-stat-ram {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3Cpath d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/%3E%3C/svg%3E");
+}
+
+.plan-stat-time {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+
+/* Before a job in pieces: its warnings and a button held to start it (main.js holdToConfirm) */
+.run-confirm {
+  margin: 8px 0 12px;
+  padding: 8px 10px;
+  border: 1px solid rgba(254, 204, 68, 0.45);
+  border-radius: 8px;
+  background: rgba(254, 204, 68, 0.08);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.run-confirm[hidden],
+.run-confirm:not([hidden]) ~ .plan-expand {
+  display: none;
+}
+
+.run-confirm p {
+  margin: 0 0 2px;
+}
+
+.run-confirm a {
+  color: var(--ui-link);
+}
+
+.run-confirm-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.job-plan-legend > * {
+  display: inline-flex;
+  align-items: center;
+}
+
+.job-plan-legend .swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border: 2px solid #fecc44;
+  border-radius: 2px;
+}
+
+.job-plan-legend .swatch-pieces {
+  border: 1px solid #5aa9ff;
+  background: rgba(90, 169, 255, 0.25);
+}
+
+.job-plan-legend .swatch-ring {
+  border: 1px dotted #5aa9ff;
+  opacity: 0.8;
+}
+
+/* The card behind the "?": one line per thing the map shows now, in the map's own line patterns */
+.legend-card {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--ui-card-border);
+  border-radius: 6px;
+  color: var(--ui-muted);
+  font-size: 11px;
+  line-height: 1.3;
+  /* A long language scrolls inside the card, not the panel */
+  max-height: 34vh;
+  overflow-y: auto;
+}
+
+.legend-card > div {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.legend-card .swatch {
+  display: inline-flex;
+  flex: none;
+  width: 24px;
+  height: 12px;
+  margin-right: 8px;
+  border: 0;
+}
+
+.legend-card .swatch svg {
+  display: block;
+}
+
+.plan-expand {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* A quiet secondary action: text, no box */
+.run-button.plan-expand {
+  height: auto;
+  line-height: 1.2;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ui-muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.run-button.plan-expand:hover {
+  background: none;
+  color: var(--ui-text);
+}
+
+/* Run controls of a job built in pieces (Meld features) */
+.run-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.run-controls[hidden],
+.run-controls .run-button[hidden] {
+  display: none;
+}
+
+.run-failed {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: #fa7878;
+}
+
+.run-failed:empty {
+  display: none;
+}
+
+.run-button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  line-height: 1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ececec;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.run-button[hidden] {
+  display: none;
+}
+
+.run-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Show overlap: a toggle, pressed like the selected Java / Bedrock segment */
+.run-button.run-toggle {
+  flex: 1.6 1 auto;
+  width: auto; /* .controls-box button is 100 % wide */
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.run-button.run-toggle[aria-pressed="true"] {
+  background: var(--primary-accent);
+  border-color: var(--primary-accent);
+  color: #0f0f0f;
+  font-weight: 600;
+}
+
+.run-button.run-toggle[aria-pressed="true"]:hover {
+  background: var(--primary-accent-dark);
+}
+
+/* The fill grows while the button is held (1.5 s, HOLD_MS in main.js) and drains on release */
+.run-button.run-hold {
+  flex: 2;
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  font-weight: 600;
+  background-image: linear-gradient(rgba(254, 204, 68, 0.4), rgba(254, 204, 68, 0.4));
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+  transition: background-size 0.2s;
+  touch-action: none;
+  user-select: none;
+}
+
+.run-button.run-hold.is-holding {
+  background-size: 100% 100%;
+  transition: background-size 1.5s linear;
+}
+
+/* Pressed once without holding: half full until the second press (arnisHold) */
+.run-button.run-hold.is-armed {
+  background-size: 50% 100%;
+}
+
+.run-button.run-hold:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Under a size warning: the way to Advanced features, centred, as wide as the warning */
+#bbox-features-cta {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--primary-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3em;
+  white-space: normal;
+  cursor: pointer;
+}
+
+/* An arrow into a corner after it says it leads somewhere, without an underline. */
+#bbox-features-cta::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 5px;
+  vertical-align: -1px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#bbox-features-cta[hidden] {
+  display: none;
+}
+
+#bbox-features-cta:hover {
+  color: var(--primary-accent-dark);
+}
+
+/* Meld features: the world line under Start Generation is plain text. The block's drop
+   shadow ran right under it and read as a glow; the grey status takes the panel's own colour (no opacity: a
+   translucent layer loses the crisp text rendering). */
+body:not(.meld-off) .button-block {
+  box-shadow: none;
+}
+
+body:not(.meld-off) .one-world-status:not(.is-warn):not(.is-error) {
+  color: inherit;
+}
+
+.plan-expand.is-running {
+  display: none;
+}
+
+/* ---- Map-first main page (Meld features; off = the 3.4.0 layout above) ----
+   The map fills the window; logo, title, the control cards and the footer
+   float over it. CSS only: every element keeps its place in the markup. */
+body.map-first .container {
+  position: relative;
+  padding: 0;
+}
+
+/* The map fills the window edge to edge. */
+body.map-first .flex-container {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  min-height: 0;
+  display: block;
+}
+
+body.map-first .map-box {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.map-first .map-container {
+  border-radius: 0;
+}
+
+/* The Globe theme starts in space (index.html), so no grey shows before the map's frame paints. */
+.globe-boot .map-box {
+  background: #010208;
+}
+
+/* The logo is the title: centred on the window at the top, level with the control card, no box
+   behind it. A click opens the Arnis site (its link); pointed at, it lifts a little. */
+body.map-first .row {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+body.map-first .row a {
+  position: relative;
+  display: block;
+}
+
+/* !important: the img's inline style sizes it for the 3.4.0 page. */
+body.map-first #arnis-logo {
+  width: auto !important;
+  height: 46px !important;
+  padding: 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+}
+
+body.map-first .row a:hover #arnis-logo,
+body.map-first .row a:focus-visible #arnis-logo {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.map-first #arnis-logo {
+    transition: none;
+  }
+}
+
+/* The controls: one stack of cards on the map's right, under the city search */
+body.map-first .controls-box {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: min(340px, 40vw);
+  max-height: calc(100% - 54px);
+  overflow-y: auto;
+}
+
+/* The map's tools and search wear the same outline (map-controls.css --map-border). */
+body.map-first .controls-content {
+  height: auto;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #2e2e2e; /* the tools' grey (map-controls.css), opaque: the cell grid and labels must not show through */
+  color: var(--ui-text, #f2f2f2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+body.map-first .controls-box .progress-section {
+  margin-top: 4px;
+}
+
+/* An empty status line takes no height: it was a blank band between the format row and the plan. */
+body.map-first .progress-info-text:empty {
+  display: none;
+}
+
+/* The card's header names the world and its plan block the pieces: these lines would repeat
+   them (a warning or an error still shows). */
+body.map-first .bbox-selection-text.is-plan,
+body.map-first .one-world-status:not(.is-warn):not(.is-error) {
+  display: none;
+}
+
+/* The footer: the search bar's box (same height, row, fill, radius and font size; map-controls.css) but
+   narrow and centred in the window, quiet until pointed at. Bottom is the search bar's 12 px. */
+body.map-first .footer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  z-index: 5;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 35px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  background: rgba(46, 46, 46, 0.9);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+body.map-first .footer:hover,
+body.map-first .footer:focus-within {
+  opacity: 1;
+}
+
+body.map-first .footer a {
+  color: #ececec;
+}
+
+/* ---- Live: the player list under the main card (main.js) ---- */
+body.live-running #bbox-selection-info,
+body.live-running #bbox-features-cta {
+  display: none;
+}
+
+.live-players {
+  margin-top: 10px;
+  padding: 10px 10px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #2e2e2e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  color: var(--ui-text, #f2f2f2);
+  text-align: left;
+}
+
+.live-players[hidden] {
+  display: none;
+}
+
+/* Classic: the column holds both cards, the main one no longer the whole height. */
+.controls-box:has(> .live-players:not([hidden])) > .controls-content {
+  height: auto;
+  flex: 1 1 auto;
+}
+
+.live-players-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 2px 6px;
+}
+
+.live-players-head h2,
+.live-players-banned h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.live-players-banned h3 {
+  margin: 8px 2px 4px;
+  color: var(--ui-muted, #b5b5b5);
+  font-weight: 500;
+}
+
+.live-players-count {
+  color: var(--ui-muted, #b5b5b5);
+  font-size: 12px;
+}
+
+.live-players-empty {
+  margin: 2px 2px 4px;
+  color: var(--ui-muted, #b5b5b5);
+  font-size: 12.5px;
+}
+
+.live-players-empty[hidden],
+.live-players-banned[hidden] {
+  display: none;
+}
+
+.live-players-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.live-player:first-child {
+  border-top: none;
+}
+
+.live-player-face {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+
+.live-player-face.is-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ui-muted, #b5b5b5);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.live-player.is-banned .live-player-face {
+  opacity: 0.5;
+}
+
+.live-player-who {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.live-player-name {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-player-tag {
+  color: var(--ui-muted, #b5b5b5);
+  font-size: 11px;
+}
+
+.live-player-actions {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.controls-box .live-player-action {
+  width: auto;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ececec;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.controls-box .live-player-action:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Op on: the accent, like a picked format */
+.controls-box .live-player-action.is-toggle[aria-pressed="true"] {
+  border-color: rgba(254, 204, 68, 0.7);
+  background: rgba(254, 204, 68, 0.16);
+  color: #fecc44;
+}
+
+.controls-box .live-player-action.is-danger:hover:not(:disabled) {
+  border-color: rgba(250, 120, 120, 0.6);
+  background: rgba(250, 120, 120, 0.14);
+  color: #fa7878;
+}
+
+.controls-box .live-player-action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

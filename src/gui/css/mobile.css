@@ -1,0 +1,380 @@
+/* Phone layout (Android port).
+ *
+ * Loaded by index.html and by maps.html (the map lives in an iframe with its own
+ * document), after every other stylesheet. Everything is inside a media query, so
+ * the desktop layout is untouched. Written with physical left/right on purpose:
+ * tools/rtlgen.py mirrors this file into css/rtl.css together with the others.
+ *
+ * Target: a 720 x 1612 px portrait screen (360 x 806 CSS px at 2x), landscape
+ * phones and small tablets included. */
+
+/* The page may never scroll sideways, and a tap must not zoom or select text. */
+html.is-android,
+html.is-android body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html.is-android button,
+html.is-android .settings-nav-item,
+html.is-android .segment {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Desktop-only features: a Java server to play on (Live), the system file picker,
+   Discord and the desktop updater. The Rust side refuses them too. */
+html.is-android #card-menu-live,
+html.is-android #live-modal,
+html.is-android #live-players,
+html.is-android #live-lan-info,
+html.is-android #live-version-row,
+html.is-android #live-view-distance-row,
+html.is-android #live-lan-row,
+html.is-android .save-path-browse,
+html.is-android #discord-card,
+html.is-android .discord-link {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Main page, portrait phone                                           */
+/* ------------------------------------------------------------------ */
+@media (max-width: 760px) {
+  /* Map on top, the controls as a sheet under it: the map's own corners (credits,
+     search results, the area hint) stay visible instead of sitting under a card. */
+  body.map-first .container {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+
+  body.map-first .flex-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: env(safe-area-inset-top, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    left: 0;
+    right: 0;
+  }
+
+  body.map-first .map-box {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  body.map-first .controls-box {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 48vh;
+    box-sizing: border-box;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #2e2e2e;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    z-index: 6;
+  }
+
+  body.map-first .controls-content {
+    border-radius: 0;
+    border-width: 0;
+    box-shadow: none;
+    padding: 10px 12px 12px;
+  }
+
+  /* The logo costs a row of map; the brand is on the settings page. */
+  body.map-first .row {
+    display: none;
+  }
+
+  /* Credits move to the settings page (About); a floating pill would cover the sheet. */
+  body.map-first .footer {
+    display: none;
+  }
+
+  /* Bigger touch targets in the card. */
+  .controls-content .format-toggle-btn,
+  .controls-content .start-button {
+    min-height: 44px;
+  }
+
+  .controls-content .settings-button,
+  .controls-content .card-menu-button {
+    min-width: 44px;
+    min-height: 40px;
+  }
+
+  /* The card menu opens as a sheet corner popup; keep it inside the screen. */
+  .card-menu {
+    max-width: calc(100vw - 16px);
+  }
+
+  .prompt-card {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Settings page                                                       */
+/* ------------------------------------------------------------------ */
+@media (max-width: 760px) {
+  /* One column: title bar, a row of section tabs, then the scrolling sections. The
+     main column dissolves into the page so the title bar can sit above the tabs. */
+  .settings-page {
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+
+  .settings-main {
+    display: contents;
+  }
+
+  .settings-topbar {
+    order: 0;
+    padding: 10px 12px 8px;
+    gap: 8px;
+  }
+
+  .settings-topbar h2 {
+    font-size: 19px;
+  }
+
+  .settings-topbar p {
+    display: none;
+  }
+
+  .settings-page .settings-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .settings-sidebar {
+    order: 1;
+    position: relative;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px 6px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .settings-brand {
+    display: none;
+  }
+
+  .settings-search {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .settings-search input {
+    font-size: 16px;
+  }
+
+  .settings-page .settings-reset-button {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .settings-page .settings-reset-button span {
+    display: none;
+  }
+
+  .settings-nav {
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .settings-page .settings-nav-item {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 40px;
+    padding: 6px 12px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .settings-nav-sub {
+    display: none;
+  }
+
+  .settings-nav-text {
+    flex: 0 0 auto;
+  }
+
+  .settings-page .settings-scrollable {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* Sections */
+  .settings-content {
+    padding: 12px 10px 28px;
+    gap: 12px;
+  }
+
+  .settings-section {
+    padding: 12px;
+  }
+
+  .setting-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A tile is "icon + text" with its control beside it; on a phone the control takes the
+     row under the text. */
+  .settings-page .setting-tile {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .settings-page .setting-tile > .settings-control,
+  .settings-page .setting-tile > .save-path-control,
+  .settings-page .setting-tile > .segmented-control,
+  .settings-page .setting-tile > select,
+  .settings-page .setting-tile > input:not([type="checkbox"]) {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .settings-page .settings-select,
+  .settings-page input[type="text"],
+  .settings-page input[type="password"],
+  .settings-page input[type="number"],
+  .settings-page input.save-path-input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-height: 40px;
+    font-size: 16px;
+  }
+
+  .settings-page .choice-cards,
+  .settings-page #generation-mode-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-page .segmented-control {
+    flex-wrap: wrap;
+  }
+
+  .settings-page .segmented-control .segment {
+    min-height: 40px;
+    flex: 1 1 auto;
+  }
+
+  .settings-page input[type="range"] {
+    width: 100%;
+  }
+
+  .preview-popover {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Dialogs and the tour                                                */
+/* ------------------------------------------------------------------ */
+@media (max-width: 760px) {
+  .modal .dialog,
+  .modal .dialog--wide,
+  .modal .dialog--tall {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 28px);
+    box-sizing: border-box;
+  }
+
+  .dialog .dialog-footer {
+    flex-wrap: wrap;
+  }
+
+  .dialog .dialog-button {
+    min-height: 44px;
+  }
+
+  .tour-bubble {
+    min-width: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Landscape phone: not tall enough for a sheet, so the desktop card   */
+/* floats on the right, only smaller.                                  */
+/* ------------------------------------------------------------------ */
+@media (max-height: 520px) and (min-width: 761px) {
+  body.map-first .row {
+    display: none;
+  }
+
+  body.map-first .controls-box {
+    width: min(320px, 42vw);
+    max-height: calc(100% - 20px);
+  }
+
+  body.map-first .footer {
+    display: none;
+  }
+
+  .settings-sidebar {
+    width: 200px;
+  }
+
+  .settings-nav-sub {
+    display: none;
+  }
+}
+
+/* Where the finished world went (main.js showAndroidSavedToast). */
+#android-toast {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 30000;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: #1f1f1f;
+  color: #f2f2f2;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}

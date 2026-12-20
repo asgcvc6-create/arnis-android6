@@ -1,0 +1,94 @@
+/* Phone layout of the map's own document (maps.html, shown in the main page's iframe).
+ * The main page's counterpart is mobile.css. Not mirrored for right-to-left: the map's tools
+ * stay on the left in every language, so the search and credits keep their places. */
+
+html.is-android,
+html.is-android body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html.is-android button {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* ------------------------------------------------------------------ */
+/* The map's own document (maps.html)                                  */
+/* ------------------------------------------------------------------ */
+@media (max-width: 760px) {
+  /* The search goes to the top, right of the tools: the sheet owns the bottom. */
+  .map-first #search-container {
+    top: 8px;
+    bottom: auto;
+    left: 64px;
+    right: 8px;
+    width: auto;
+  }
+
+  .map-first #search-box,
+  .map-first #city-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .map-first #city-search {
+    width: 100%;
+    min-height: 40px;
+    font-size: 16px; /* below 16px Android zooms the page when the field is focused */
+  }
+
+  .map-first #search-results {
+    top: 100%;
+    bottom: auto;
+    margin: 6px 0 0;
+    max-height: 45vh;
+  }
+
+  .map-first .search-result-item {
+    padding: 11px 12px;
+  }
+
+  /* The area hint and toast sit at the bottom of the map. */
+  .map-first .bbox-hint-overlay,
+  .map-first .rotation-toast {
+    bottom: 12px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+
+  /* Credits: required by OpenStreetMap, so they stay, folded to their "i". */
+  .map-first.map-first .leaflet-container .leaflet-control-attribution {
+    max-width: calc(100vw - 90px);
+    margin: 0 8px 8px 0;
+  }
+
+  /* The map tools: finger-sized. */
+  .leaflet-draw .leaflet-bar a,
+  .leaflet-draw-toolbar a {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+
+@media (max-height: 520px) and (min-width: 761px) {
+  .map-first #search-container {
+    top: 8px;
+    bottom: auto;
+    left: 58px;
+  }
+
+  .map-first #search-results {
+    top: 100%;
+    bottom: auto;
+    margin: 6px 0 0;
+    max-height: 40vh;
+  }
+
+  .map-first #city-search {
+    width: min(260px, 36vw);
+  }
+}

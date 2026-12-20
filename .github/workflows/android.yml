@@ -1,0 +1,43 @@
+name: Build Android APK
+
+# Push this project to a GitHub repository, open the "Actions" tab, pick "Build Android APK" and
+# press "Run workflow". About 30-60 minutes later the APK is under "Artifacts" of the run.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install the NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;27.0.12077973"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Build
+        run: |
+          export NDK_HOME="$ANDROID_HOME/ndk/27.0.12077973"
+          ./build-android.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arnis-android-apk
+          path: dist/Arnis-android.apk
